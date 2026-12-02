@@ -1,4 +1,4 @@
-# Ledger — Meeting-to-Execution Agent (PS-03)
+# Ledger: turn meetings into decisions and tracked tasks
 
 **Decisions made in meetings get lost.** Ledger takes a meeting, spoken with Wispr Flow or uploaded as a transcript, and:
 
@@ -9,6 +9,28 @@
 5. publishes tasks to a **real tracker (GitHub Issues)** only after a person approves them,
 6. sends **reminders** 24 hours before, on the due date and when overdue,
 7. builds a **weekly digest for each person** from stored records.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/dashboard.jpg" alt="Dashboard: what was decided, what changed, who must do what, and recent meetings"></td>
+    <td width="50%"><img src="docs/screenshots/meeting-decisions.jpg" alt="A processed meeting: each decision and action item with the transcript line and speaker that support it"></td>
+  </tr>
+  <tr>
+    <td><sub>Dashboard: what was decided, what changed and who owes what.</sub></td>
+    <td><sub>Every decision and task links back to the transcript line that supports it.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/conflict.jpg" alt="Conflict review: an earlier meeting chose MongoDB, a later one chose PostgreSQL, shown side by side for a person to resolve"></td>
+    <td width="50%"><img src="docs/screenshots/decision-memory.jpg" alt="Decision memory: each topic with its current decision and every earlier version it replaced"></td>
+  </tr>
+  <tr>
+    <td><sub>A later meeting contradicts an earlier one. A person decides which stands.</sub></td>
+    <td><sub>Decision memory keeps every earlier version, not just the latest.</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots from the bundled three-meeting demo, running in demo mode (rule-based extraction, no LLM key).</sub>
+
 
 > "The cross-meeting memory and the conflict detection are what make this a real system rather than a transcript summarizer." — Product Space PS-03
 
@@ -27,7 +49,7 @@ Product Space hackathon requirements and where each one lives:
 
 ---
 
-## Start it on Windows (beginner steps)
+## Run it locally (Windows)
 
 You need **Python 3.11 or newer** ([python.org](https://www.python.org/downloads/), tick *Add python.exe to PATH* during install) and **Node.js 20 or newer** ([nodejs.org](https://nodejs.org)).
 
