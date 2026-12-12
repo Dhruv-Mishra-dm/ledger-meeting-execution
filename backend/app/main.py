@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 import logging
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
-from .config import settings
+from .config import BACKEND_DIR, settings
 from .routers import auth, meetings, ops, review
 from .services import ServiceError
 
@@ -69,7 +71,26 @@ def create_app(run_lifespan: bool = True) -> FastAPI:
 
     for r in (auth.router, meetings.router, review.router, ops.router):
         app.include_router(r)
+    if (FRONTEND_DIST / "index.html").is_file():
+        _serve_frontend(app)
     return app
+
+
+FRONTEND_DIST = Path(os.getenv("FRONTEND_DIST", BACKEND_DIR.parent / "frontend" / "dist"))
+
+
+def _serve_frontend(app: FastAPI) -> None:
+    """One-origin deployment: serve the built React app, and send unknown non-API paths to index.html (client routes)."""
+    root = FRONTEND_DIST.resolve()
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str):
+        if path == "api" or path.startswith("api/"):
+            return JSONResponse(status_code=404, content={"detail": "Not Found"})
+        file = (root / path).resolve()
+        if path and file.is_file() and file.is_relative_to(root):
+            return FileResponse(file)
+        return FileResponse(root / "index.html")
 
 
 app = create_app()

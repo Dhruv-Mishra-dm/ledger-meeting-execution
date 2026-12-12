@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-10-31. Every claim here was either run by an automated test or exercised on the live servers. Unverified items are marked.
+Last updated: 2026-12-12. Every claim here was either run by an automated test or exercised on the live servers. Unverified items are marked.
 
 ## Official requirements (Product Space PS-03)
 
@@ -32,8 +32,14 @@ Backend restarted -> memory unchanged, reminder count unchanged (4)
 
 ## Test results
 
-- Backend: **61 passed** (`pytest`)
+- Backend: **62 passed** (`pytest`)
 - Frontend: type-check clean, **5 passed** (`vitest`), production build succeeds
+
+## Deployment
+
+- `Dockerfile` builds the frontend and serves it from FastAPI on one origin; unknown non-API paths fall back to `index.html` so deep links work (`tests/test_frontend_serving.py`).
+- Container verified locally: `/api/health` ok, `/` and `/meetings/1` return the app, `/docs` loads, unknown `/api/*` returns 404, demo sign-in works.
+- `render.yaml` deploys it as one free Render web service. Data resets on restart (no persistent disk on the free plan).
 
 ## Screens (all wired to the API)
 
@@ -58,5 +64,5 @@ Weekly digest, Audit history.
 - Resource and incompatible-commitment conflicts are classified only in real-AI mode.
 - When a decision is superseded, its linked tasks are flagged for review, not changed automatically (by design: a human decides).
 - GitHub has no native due-date field, so the date is a `due:` label and appears in the body.
-- Single-process SQLite deployment. Not designed for multiple backend instances.
+- Single-process SQLite deployment. Not designed for multiple backend instances. On a free host without a disk, data resets on restart.
 - Email delivery of digests and reminders is not implemented. Both are in-app.

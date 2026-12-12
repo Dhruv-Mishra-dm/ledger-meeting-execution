@@ -53,7 +53,7 @@ Product Space hackathon requirements and where each one lives:
 
 You need **Python 3.11 or newer** ([python.org](https://www.python.org/downloads/), tick *Add python.exe to PATH* during install) and **Node.js 20 or newer** ([nodejs.org](https://nodejs.org)).
 
-Open **PowerShell** in this folder (`ps-03-meeting-execution`). In File Explorer, click the address bar, type `powershell` and press Enter. Then run:
+Open **PowerShell** in the repository folder. In File Explorer, click the address bar, type `powershell` and press Enter. Then run:
 
 ```powershell
 # 1. One-time setup (installs packages, creates the database and demo accounts)
@@ -104,6 +104,24 @@ npx vite --host 127.0.0.1
 ```
 
 API documentation is generated live at <http://127.0.0.1:8000/docs> while the backend runs.
+
+---
+
+## Deploy (one Docker container)
+
+The `Dockerfile` builds the React app and serves it from FastAPI, so the API and the UI share one origin.
+
+```powershell
+docker build -t ledger .
+docker run -p 8000:8000 -e DEMO_PASSWORD=demo1234 ledger   # open http://localhost:8000
+```
+
+**Render (free):** in the Render dashboard choose *New → Blueprint*, pick this repository, and apply. `render.yaml` creates the web service.
+
+- Run exactly one instance. SQLite and the reminder scheduler live inside the process.
+- Free instances sleep after 15 idle minutes (the first request takes about 30 seconds) and have no persistent disk, so the data resets to the seeded demo on every restart. Reminders only run while the instance is awake.
+- Demo deadlines are in November 2026. Use **Reminders → Demo clock** to show reminders as they would appear on a given date.
+- Set `DEMO_PASSWORD` to something else in the Render environment if the link will be shared widely.
 
 ---
 

@@ -1,0 +1,18 @@
+# Render blueprint: one free Docker web service (API + built frontend on one origin).
+# Free instances have no persistent disk: the SQLite data resets to the seeded demo on every restart.
+services:
+  - type: web
+    name: ledger
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DEMO_PASSWORD
+        value: demo1234
+      - key: AI_PROVIDER
+        value: demo
+      - key: TRACKER_PROVIDER
+        value: demo
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Kolkata
