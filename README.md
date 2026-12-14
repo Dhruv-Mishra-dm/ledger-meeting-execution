@@ -33,12 +33,11 @@
 
 <sub>Screenshots from the bundled three-meeting demo, running in demo mode (rule-based extraction, no LLM key).</sub>
 
+## What it covers
 
-> "The cross-meeting memory and the conflict detection are what make this a real system rather than a transcript summarizer." — Product Space PS-03
+Each feature and where it lives in the code:
 
-Product Space hackathon requirements and where each one lives:
-
-| Requirement | Where it lives |
+| Feature | Where it lives |
 |---|---|
 | Transcript ingestion with speaker attribution | TXT / DOCX / PDF upload and Wispr Flow dictation — `backend/app/ingest/parser.py` |
 | Decisions, action items, owners, deadlines | `backend/app/ai/rules.py` (demo engine) and `ai/openai_compat.py` (Gemini or any OpenAI-compatible model) |
