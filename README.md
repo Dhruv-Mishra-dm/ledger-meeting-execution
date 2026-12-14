@@ -10,7 +10,7 @@
 6. sends **reminders** 24 hours before, on the due date and when overdue,
 7. builds a **weekly digest for each person** from stored records.
 
-**Live demo:** <https://ledger-zcji.onrender.com>. Sign in as Anshul with password `demo1234`. It runs on Render's free plan, so the first load after it has been idle takes about a minute, and its data resets to the demo meetings whenever it restarts.
+**Live demo:** <https://ledger-zcji.onrender.com>. Ask the maintainer for the sign-in password. It runs on Render's free plan, so the first load after it has been idle takes about a minute, and its data resets to the demo meetings whenever it restarts.
 
 <table>
   <tr>
@@ -118,12 +118,12 @@ docker build -t ledger .
 docker run -p 8000:8000 -e DEMO_PASSWORD=demo1234 ledger   # open http://localhost:8000
 ```
 
-**Render (free):** in the Render dashboard choose *New → Blueprint*, pick this repository, and apply. `render.yaml` creates the web service.
+**Render (free):** in the Render dashboard choose *New → Blueprint*, pick this repository, enter a `DEMO_PASSWORD` when Render asks for it, and apply. `render.yaml` creates the web service.
 
 - Run exactly one instance. SQLite and the reminder scheduler live inside the process.
 - Free instances sleep after 15 idle minutes (the first request takes about 30 seconds) and have no persistent disk, so the data resets to the seeded demo on every restart. Reminders only run while the instance is awake.
 - Demo deadlines are in November 2026. Use **Reminders → Demo clock** to show reminders as they would appear on a given date.
-- Set `DEMO_PASSWORD` to something else in the Render environment if the link will be shared widely.
+- `DEMO_PASSWORD` lives only in the Render dashboard (`sync: false`), so pushes never reset it. Change it under *Environment*.
 
 ---
 

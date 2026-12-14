@@ -9,7 +9,7 @@ services:
     autoDeploy: true
     envVars:
       - key: DEMO_PASSWORD
-        value: demo1234
+        sync: false # set in the Render dashboard; never overwritten by this file
       - key: AI_PROVIDER
         value: demo
       - key: TRACKER_PROVIDER
