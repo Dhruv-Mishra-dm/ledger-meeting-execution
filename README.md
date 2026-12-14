@@ -10,7 +10,7 @@
 6. sends **reminders** 24 hours before, on the due date and when overdue,
 7. builds a **weekly digest for each person** from stored records.
 
-**Live demo:** <https://ledger-zcji.onrender.com>. Ask the maintainer for the sign-in password. It runs on Render's free plan, so the first load after it has been idle takes about a minute, and its data resets to the demo meetings whenever it restarts.
+**Live demo:** <https://ledger-zcji.onrender.com>. Sign in as Anshul with password `demo123`. It runs on Render's free plan, so the first load after it has been idle takes about a minute, and its data resets to the demo meetings whenever it restarts.
 
 <table>
   <tr>
