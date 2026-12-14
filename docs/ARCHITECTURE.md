@@ -107,7 +107,7 @@ The browser microphone (Web Speech API) is an optional fallback only. See [VOICE
 | SRS | Here | Why |
 |---|---|---|
 | Trello | GitHub Issues | See the tracker comparison above. The official statement does not name a tracker. |
-| Semantic or embedding retrieval "if time permits" | Project-filtered topic and keyword retrieval | The SRS's own fallback. Accurate at hackathon scale, deterministic and testable. |
+| Semantic or embedding retrieval "if time permits" | Project-filtered topic and keyword retrieval | The SRS's own fallback. Accurate at MVP scale, deterministic and testable. |
 | Email digest | In-app digest, generated on demand and weekly | The SRS lists email as optional. |
 | "PDF" SRS | The SRS file is a `.docx` | Content matches the official statement. |
 

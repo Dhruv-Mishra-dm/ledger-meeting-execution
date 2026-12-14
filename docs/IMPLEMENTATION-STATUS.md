@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12. Every claim here was either run by an automated test or exercised on the live servers. Unverified items are marked.
 
-## Official requirements (Product Space PS-03)
+## Core requirements
 
 | # | Requirement | Status | Verified by |
 |---|---|---|---|

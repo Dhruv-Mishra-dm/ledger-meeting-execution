@@ -1,6 +1,6 @@
 # Security
 
-Scope: a hackathon MVP that runs locally or on a trusted network. Controls are listed with their limits.
+Scope: an MVP that runs locally, on a trusted network, or as the public demo on Render, which holds only demo data. Controls are listed with their limits.
 
 ## Implemented
 

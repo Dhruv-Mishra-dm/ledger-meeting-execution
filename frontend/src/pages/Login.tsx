@@ -49,7 +49,7 @@ export default function Login() {
             ))}
           </ol>
         </div>
-        <p className="text-[12px] text-ink-muted">Product Space AI Hackathon · Problem statement 03</p>
+        <p className="text-[12px] text-ink-muted">Ledger · <a className="underline underline-offset-2 hover:text-ink" href="https://github.com/Dhruv-Mishra-dm/ledger-meeting-execution" target="_blank" rel="noopener noreferrer">source on GitHub</a></p>
       </section>
 
       <section className="flex items-center justify-center p-8">
